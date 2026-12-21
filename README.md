@@ -6,24 +6,27 @@ A self-hosted AI workspace built with Odysseus and Ollama, designed for local AI
 
 The project focuses on privacy, independent model management and native Linux deployment.
 
-Table of Contents
-Overview
-Features
-Architecture
-Prerequisites
-Installation
-Python Environment
-Ollama Setup
-Model Installation
-Model Configuration
-Connecting Odysseus to Ollama
-Testing
-Model Management
-Security and Privacy
-Troubleshooting
-Future Development
-Credits
-Overview
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Table of Contents
+* Overview
+* Features
+* Architecture
+* Prerequisites
+* Installation
+* Python Environment
+* Ollama Setup
+* Model Installation
+* Model Configuration
+* Connecting Odysseus to Ollama
+* Testing
+* Model Management
+* Security and Privacy
+* Troubleshooting
+* Future Development
+* Credits
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Overview
 
 This project documents the deployment of a private, locally hosted AI environment.
 
@@ -31,17 +34,17 @@ It combines a web-based AI workspace with a local inference engine, allowing dif
 
 The system is intended to support:
 
-General-purpose question answering.
-Academic studies and learning.
-Research assistance.
-Programming and debugging.
-Technical explanations.
-Laboratory-related learning and documentation.
-Future integration of personal knowledge bases.
+* General-purpose question answering.
+* Academic studies and learning.
+* Research assistance.
+* Programming and debugging.
+* Technical explanations.
+* Laboratory-related learning and documentation.
+* Future integration of personal knowledge bases.
 
 AI inference is performed locally, without requiring a commercial cloud AI subscription.
 
-Features
+# Features
 Local inference: Run language models locally.
 Multiple assistants: Separate general-purpose and coding models.
 Model switching: Select models according to the task.
@@ -53,7 +56,7 @@ Architecture
 
 The deployment consists of three primary components.
 
-text
+
                   LOCAL LINUX HOST
                          |
                          |
