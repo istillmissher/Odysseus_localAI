@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Logs and databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Personal information
+personal/
+private/
+documents/
+knowledge/
+backups/
+
+# Local configuration
+config.local.*
+settings.local.*
+
+# Operating system
+.DS_Store
+Thumbs.db
