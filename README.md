@@ -45,14 +45,15 @@ The system is intended to support:
 AI inference is performed locally, without requiring a commercial cloud AI subscription.
 
 # Features
-Local inference: Run language models locally.
-Multiple assistants: Separate general-purpose and coding models.
-Model switching: Select models according to the task.
-Native Linux deployment: Run the applications directly on Linux.
-Privacy-conscious design: Keep personal documents and local inference on the host machine.
-Independent model management: Download, register, test and manage models through Ollama.
-Extensibility: Designed for future integration of RAG, document retrieval and fine-tuning experiments.
-Architecture
+* Local inference: Run language models locally.
+* Multiple assistants: Separate general-purpose and coding models.
+* Model switching: Select models according to the task.
+* Native Linux deployment: Run the applications directly on Linux.
+* Privacy-conscious design: Keep personal documents and local inference on the host machine.
+* Independent model management: Download, register, test and manage models through Ollama.
+* Extensibility: Designed for future integration of RAG, document retrieval and fine-tuning experiments.
+
+# Architecture
 
 The deployment consists of three primary components.
 
