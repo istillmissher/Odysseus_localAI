@@ -1,71 +1,70 @@
 # Odysseus_localAI
 
-Private Local AI Workspace
 
-A self-hosted AI workspace built with Odysseus and Ollama, designed for local AI inference, research, studying and software development.
+# Private Local AI Workspace
+
+A self-hosted AI workspace built with [Odysseus](https://github.com/odysseus-dev/odysseus) and [Ollama](https://ollama.com/), designed for local AI inference, research, studying and software development.
 
 The project focuses on privacy, independent model management and native Linux deployment.
 
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-# Table of Contents
-* Overview
-* Features
-* Architecture
-* Prerequisites
-* Installation
-* Python Environment
-* Ollama Setup
-* Model Installation
-* Model Configuration
-* Connecting Odysseus to Ollama
-* Testing
-* Model Management
-* Security and Privacy
-* Troubleshooting
-* Future Development
-* Credits
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
-# Overview
+## Table of Contents
 
-This project documents the deployment of a private, locally hosted AI environment.
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Ollama Setup](#ollama-setup)
+- [Model Installation](#model-installation)
+- [Model Configuration](#model-configuration)
+- [Connecting Odysseus](#connecting-odysseus)
+- [Testing](#testing)
+- [Model Management](#model-management)
+- [Security](#security)
+- [Troubleshooting](#troubleshooting)
+- [Future Development](#future-development)
+- [Credits](#credits)
+
+---
+
+## Overview
+
+This project documents a private, locally hosted AI environment.
 
 It combines a web-based AI workspace with a local inference engine, allowing different language models to be used for different tasks.
 
-The system is intended to support:
+### Main objectives
 
-* General-purpose question answering.
-* Academic studies and learning.
-* Research assistance.
-* Programming and debugging.
-* Technical explanations.
-* Laboratory-related learning and documentation.
-* Future integration of personal knowledge bases.
+- General-purpose question answering.
+- Academic studies and learning.
+- Research assistance.
+- Programming and debugging.
+- Technical explanations.
+- Laboratory-related learning.
+- Future personal knowledge-base integration.
 
-AI inference is performed locally, without requiring a commercial cloud AI subscription.
+AI inference is performed locally without requiring a commercial cloud AI subscription.
 
-# Features
-* Local inference: Run language models locally.
-* Multiple assistants: Separate general-purpose and coding models.
-* Model switching: Select models according to the task.
-* Native Linux deployment: Run the applications directly on Linux.
-* Privacy-conscious design: Keep personal documents and local inference on the host machine.
-* Independent model management: Download, register, test and manage models through Ollama.
-* Extensibility: Designed for future integration of RAG, document retrieval and fine-tuning experiments.
+## Features
 
-# Architecture
+- **Local inference:** Run language models locally.
+- **Multiple assistants:** Separate general-purpose and coding models.
+- **Model switching:** Select models according to the task.
+- **Native Linux deployment:** Run applications directly on Linux.
+- **Privacy-conscious design:** Keep personal documents and inference local.
+- **Independent model management:** Manage models through Ollama.
+- **Extensibility:** Future RAG and fine-tuning integration.
 
-The deployment consists of three primary components.
+## Architecture
 
-
+```text
                   LOCAL LINUX HOST
-                         |
                          |
                   ODYSSEUS WORKSPACE
                          |
-                         |
                   LOCAL AI PROVIDER
-                         |
                          |
                        OLLAMA
                          |
@@ -76,286 +75,269 @@ The deployment consists of three primary components.
                  -----------------
                          |
                   LOCAL INFERENCE
+```
 
-Component responsibilities
-Component	Responsibility
-Odysseus	Main AI workspace and user interface
-Ollama	Local inference and model management
-General model	General questions, explanations and research assistance
-Coding model	Programming, code generation and debugging
-Prerequisites
+| Component | Responsibility |
+|---|---|
+| Odysseus | Main AI workspace |
+| Ollama | Local inference and model management |
+| General model | Questions, explanations and research |
+| Coding model | Programming and debugging |
 
-The following software is required:
+## Prerequisites
 
-Linux operating system.
-Python 3.
-Git.
-Ollama.
-Odysseus.
-A compatible web browser.
-Sufficient RAM and storage for local inference.
+- Linux operating system.
+- Python 3.
+- Git.
+- Ollama.
+- Odysseus.
+- Compatible web browser.
+- Sufficient memory and storage.
 
-Check the installed dependencies:
+Check dependencies:
 
-bash
+```bash
 python3 --version
 git --version
+```
 
+Check memory:
 
-Check system memory:
-
-bash
+```bash
 free -h
-
+```
 
 Check available storage:
 
-bash
+```bash
 df -h
+```
 
-Installation
-1. Create a project directory
-bash
+## Installation
+
+### 1. Create a project directory
+
+```bash
 mkdir -p ~/AI
 cd ~/AI
+```
 
-2. Download Odysseus
+### 2. Download Odysseus
 
-Clone the repository:
-
-bash
+```bash
 git clone https://github.com/odysseus-dev/odysseus.git
-
+```
 
 Enter the project directory:
 
-bash
+```bash
 cd odysseus
+```
 
+Verify the repository:
 
-Check the repository:
-
-bash
+```bash
 git status
+```
 
-Use the repository's current installation instructions and verify the correct branch before proceeding.
-Python Environment
+Follow the repository's current installation instructions and verify the correct branch before proceeding.
+
+## Python Environment
 
 Create a virtual environment:
 
-bash
+```bash
 python3 -m venv venv
-
+```
 
 Activate it:
 
-bash
+```bash
 source venv/bin/activate
-
+```
 
 Upgrade pip:
 
-bash
+```bash
 python -m pip install --upgrade pip
-
+```
 
 Install dependencies according to the project's supplied instructions.
 
 If a requirements file is provided:
 
-bash
+```bash
 pip install -r requirements.txt
+```
 
+Ollama is installed independently of the Python virtual environment.
 
-The virtual environment is used for Python application dependencies. Ollama is installed independently as a system application.
+## Ollama Setup
 
-Ollama Setup
-
-Install Ollama using its official Linux installation instructions:
+Install Ollama using its official Linux instructions:
 
 https://ollama.com/download/linux
 
 Verify installation:
 
-bash
+```bash
 ollama --version
-
+```
 
 Enable and start the service:
 
-bash
+```bash
 sudo systemctl enable --now ollama
-
+```
 
 Check service status:
 
-bash
+```bash
 systemctl status ollama
-
+```
 
 Test the local API:
 
-bash
+```bash
 curl http://127.0.0.1:11434/api/tags
+```
 
-
-A successful response should contain JSON describing the installed models.
-
-Model Installation
+## Model Installation
 
 Two locally hosted models are used.
 
-Model role	Purpose
-General-purpose assistant	Questions, studying, explanations and research
-Coding assistant	Programming, debugging and code assistance
+| Model role | Purpose |
+|---|---|
+| General-purpose assistant | Questions, studying and research |
+| Coding assistant | Programming and debugging |
 
-Actual model identifiers, repository references and quantization details are intentionally omitted from this public documentation.
+Actual model identifiers and quantization details are intentionally omitted.
 
-Download models through Ollama:
+Download the models:
 
-bash
+```bash
 ollama pull <GENERAL_MODEL_REFERENCE>
+```
 
-bash
+```bash
 ollama pull <CODING_MODEL_REFERENCE>
+```
 
+Verify:
 
-Check installed models:
-
-bash
+```bash
 ollama list
+```
 
-Model Configuration
+## Model Configuration
 
 Ollama supports custom model registrations through Modelfiles.
 
-These allow existing models to be registered under convenient local names.
+### General-purpose assistant
 
-General-purpose assistant
+Create:
 
-Create a Modelfile:
-
-bash
+```bash
 nano GeneralModelfile
-
+```
 
 Example:
 
-text
+```text
 FROM <GENERAL_MODEL_REFERENCE>
 
 PARAMETER num_ctx 2048
 PARAMETER temperature 0.6
+```
 
+Register:
 
-Register it:
-
-bash
+```bash
 ollama create general-assistant -f GeneralModelfile
+```
 
-Coding assistant
+### Coding assistant
 
-Create another Modelfile:
+Create:
 
-bash
+```bash
 nano CoderModelfile
-
+```
 
 Example:
 
-text
+```text
 FROM <CODING_MODEL_REFERENCE>
 
 PARAMETER num_ctx 2048
 PARAMETER temperature 0.2
+```
 
+Register:
 
-Register it:
-
-bash
+```bash
 ollama create coding-assistant -f CoderModelfile
+```
 
+Verify:
 
-Verify registration:
-
-bash
+```bash
 ollama list
+```
 
+These are example configurations. Adjust context and generation parameters according to hardware and model requirements.
 
-Note: These are example configurations. Actual context length and generation parameters should be adjusted according to available memory and model requirements.
+## Connecting Odysseus
 
-Custom model names do not necessarily create additional copies of the underlying model weights.
+Start Odysseus using the instructions provided by its repository.
 
-Connecting Odysseus to Ollama
+Open the workspace in your browser.
 
-Start Odysseus using the startup instructions supplied by its repository.
+Navigate to model-provider settings and configure:
 
-Open the workspace through its configured local browser address.
+| Setting | Value |
+|---|---|
+| Provider | Ollama / OpenAI-compatible |
+| Base URL | `http://127.0.0.1:11434/v1` |
+| API key | Blank if supported |
+| General model | `general-assistant` |
+| Coding model | `coding-assistant` |
 
-Navigate to the model-provider settings.
+Save the configuration.
 
-Configure the local inference provider using the following example:
+Provider options depend on the installed Odysseus version.
 
-Setting	Configuration
-Provider	Ollama / OpenAI-compatible
-Base URL	http://127.0.0.1:11434/v1
-API key	Blank if supported
-General model	general-assistant
-Coding model	coding-assistant
+## Testing
 
-Save the provider configuration.
+### General assistant
 
-If model discovery or refresh is available, use it to retrieve the registered models.
-
-Provider configuration options may differ between Odysseus versions. Refer to the installed version's documentation if the interface differs.
-Testing
-Test the general-purpose model
-bash
+```bash
 ollama run general-assistant
-
+```
 
 Example prompt:
 
-text
-Explain how an internal combustion engine works.
-Describe its major components and their functions.
+> Explain how an internal combustion engine works.
 
+### Coding assistant
 
-Exit:
-
-text
-/bye
-
-Test the coding model
-bash
+```bash
 ollama run coding-assistant
-
+```
 
 Example prompt:
 
-text
-Write a Python program that calculates the
-resistance of an electrical circuit using Ohm's law.
+> Write a Python program that calculates electrical resistance using Ohm's law.
 
-Explain the calculations and code.
+### API verification
 
-
-Exit:
-
-text
-/bye
-
-Verify the API
-
-List available models:
-
-bash
+```bash
 curl http://127.0.0.1:11434/v1/models
+```
 
+Test a non-streaming completion:
 
-Test a non-streaming response:
-
-bash
+```bash
 curl http://127.0.0.1:11434/v1/chat/completions \
 -H "Content-Type: application/json" \
 -d '{
@@ -368,75 +350,77 @@ curl http://127.0.0.1:11434/v1/chat/completions \
   ],
   "stream": false
 }'
+```
 
+## Model Management
 
-A successful response should contain a generated answer.
+View installed models:
 
-Model Management
-View installed models
-bash
+```bash
 ollama list
+```
 
-View currently loaded models
-bash
+View loaded models:
+
+```bash
 ollama ps
+```
 
-Start the general assistant
-bash
+Start the general assistant:
+
+```bash
 ollama run general-assistant
+```
 
-Start the coding assistant
-bash
+Start the coding assistant:
+
+```bash
 ollama run coding-assistant
+```
 
-Unload a model
-bash
+Unload a model:
+
+```bash
 ollama stop general-assistant
-
+```
 
 Or:
 
-bash
+```bash
 ollama stop coding-assistant
-
+```
 
 Models remain stored locally when unloaded.
 
-Only models currently loaded for inference consume their active runtime memory.
-
-Security and Privacy
-
-Privacy is a central design objective.
+## Security
 
 Recommended precautions:
 
-Keep local inference services restricted to trusted interfaces.
-Do not expose unauthenticated model APIs to untrusted networks.
-Use authentication for the AI workspace.
-Protect local documents and databases.
-Keep credentials outside the repository.
-Maintain restrictive file permissions.
-Keep the operating system and applications updated.
-Review application permissions before enabling tools that execute code or access files.
-Check service exposure
-bash
+- Restrict local AI services to trusted interfaces.
+- Do not expose unauthenticated model APIs to untrusted networks.
+- Protect workspace credentials.
+- Keep private documents outside public repositories.
+- Maintain restrictive file permissions.
+- Keep applications updated.
+- Review permissions for tools that execute code or access files.
+
+Check listening services:
+
+```bash
 sudo ss -ltnp
+```
 
+Check SELinux:
 
-Verify that local AI services are not unintentionally exposed to external networks.
-
-Check SELinux
-bash
+```bash
 getenforce
-
+```
 
 An enforcing configuration is recommended.
 
-Repository protection
+### Recommended .gitignore
 
-A .gitignore file should exclude:
-
-gitignore
+```gitignore
 .env
 .env.*
 !.env.example
@@ -462,148 +446,119 @@ secrets/
 
 .DS_Store
 Thumbs.db
+```
 
+Never publish credentials, personal documents or sensitive application logs.
 
-Never publish personal documents, authentication credentials, private configuration files or sensitive application logs.
+## Troubleshooting
 
-Troubleshooting
-Ollama is not responding
+### Ollama is not responding
 
-Check the service:
-
-bash
+```bash
 systemctl status ollama
+```
 
+Restart:
 
-Restart if necessary:
-
-bash
+```bash
 sudo systemctl restart ollama
+```
 
+Test:
 
-Test the API:
-
-bash
+```bash
 curl http://127.0.0.1:11434/api/tags
+```
 
-Model not found
+### Model not found
 
-Check registered models:
-
-bash
+```bash
 ollama list
+```
 
+Verify the registered model name.
 
-Verify the exact model identifier and registration name.
+### Modelfile not found
 
-Modelfile not found
-
-Check the current directory:
-
-bash
+```bash
 pwd
 ls -la
+```
 
+Verify:
 
-Verify the Modelfile exists:
-
-bash
+```bash
 ls -l CoderModelfile
+```
 
-Hugging Face authentication or manifest errors
+### Model works in terminal but not in Odysseus
 
-When using model repositories:
+Check:
 
-Verify the repository reference.
-Confirm that the requested model file exists.
-Check whether repository access requires authentication.
-Verify that the selected model format is supported.
-Consider downloading the GGUF file directly and importing it locally.
-
-Example local GGUF Modelfile:
-
-text
-FROM ./model-file.gguf
-
-PARAMETER num_ctx 2048
-
-
-Register:
-
-bash
-ollama create coding-assistant -f CoderModelfile
-
-Model works in terminal but not in Odysseus
-
-Check the local API:
-
-bash
+```bash
 curl http://127.0.0.1:11434/v1/models
+```
 
+If direct API requests work but the workspace displays blank responses, investigate provider configuration and streaming compatibility.
 
-If direct API requests work but the workspace produces blank responses, investigate provider configuration, model identifiers and streaming compatibility.
+### Slow inference
 
-Slow inference or high memory usage
-
-Check memory:
-
-bash
+```bash
 free -h
+```
 
-
-Check active models:
-
-bash
+```bash
 ollama ps
+```
 
+Consider reducing context length or using a smaller quantization.
 
-Consider reducing context length or selecting a smaller quantization.
+## Future Development
 
-Future Development
+Planned improvements:
 
-Planned areas of development include:
+### Knowledge Management
 
-Personal Knowledge Management
-Retrieval-Augmented Generation (RAG).
-Local document indexing.
-Research paper retrieval.
-Local embeddings.
-Vector database integration.
-AI Behaviour and Evaluation
-Custom system instructions.
-Specialised assistant profiles.
-Evaluation datasets.
-Response-quality testing.
-Improved research workflows.
-Machine Learning Experiments
-Dataset preparation.
-Small-scale fine-tuning.
-LoRA experimentation.
-Model comparison.
-Integration of compatible fine-tuned models.
+- Retrieval-Augmented Generation (RAG).
+- Local document indexing.
+- Research paper retrieval.
+- Local embeddings.
+- Vector database integration.
 
-These are planned improvements, not currently implemented features.
+### AI Behaviour
 
-Credits
+- Custom system instructions.
+- Specialised assistant profiles.
+- Evaluation datasets.
+- Response-quality testing.
 
-This project builds upon existing open-source technologies.
+### Machine Learning
 
-Odysseus — AI workspace.
-Ollama — Local model runtime.
-Hugging Face — Model distribution and machine learning resources.
+- Dataset preparation.
+- Small-scale fine-tuning.
+- LoRA experimentation.
+- Model comparison.
 
-All third-party software and models remain subject to their respective licenses.
+These are planned features, not currently implemented capabilities.
 
-Project Status
+## Credits
 
-Status: Initial local AI workspace configured.
+- [Odysseus](https://github.com/odysseus-dev/odysseus) — AI workspace.
+- [Ollama](https://ollama.com/) — Local model runtime.
+- [Hugging Face](https://huggingface.co/) — Model distribution and ML resources.
 
-Deployment: Native Linux installation.
+Third-party software and models remain subject to their respective licenses.
 
-Inference: Local execution.
+---
 
-Model management: Independent general-purpose and coding assistants.
+## Project Status
 
-Development direction: Private, extensible AI workspace with future knowledge retrieval and machine learning capabilities.
+**Status:** Initial local AI workspace configured.
 
-This documentation intentionally excludes personal identifiers, actual model identifiers, exact hardware specifications, private directory paths and machine-specific configuration details.
+**Deployment:** Native Linux installation.
+
+**Inference:** Local execution.
+
+**Model management:** Independent general-purpose and coding assistants.
+
+**Development direction:** Private, extensible AI workspace with future knowledge retrieval and machine learning capabilities.
